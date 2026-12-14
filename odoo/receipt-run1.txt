@@ -1,0 +1,5 @@
+1-role-held: ALLOWED
+2-snapshot taken
+3-role-revoked: DENIED
+4-restored-pre-revocation-snapshot: ALLOWED
+5-restore-hook-reapplied: DENIED
