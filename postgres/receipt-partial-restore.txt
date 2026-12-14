@@ -1,0 +1,5 @@
+1-role-held: "ALLOWED"
+2-after-snapshot-before-revoke: snapshot taken
+3-role-revoked: "DENIED:AccessError"
+restore-errors-done
+4-partial-restore-access-tables-kept: "DENIED:AccessError"

@@ -30,3 +30,7 @@ Thread: https://discuss.tryton.org/t/9530. The restore returning the old access 
 - Look at the protocols of the model in question in the latest database (the live one, before replacing it) to see what changed since the backup.
 
 Our reproductions follow this: the step that re-applies a written list of revoked logins is what restores DENIED. Practical check after any restore: compare the live database's logs for `res.user` / `res.user-res.group` against the restored one before reopening access.
+
+### Tested: partial restore (advice from ced, same thread)
+
+ced: restore a backup excluding the `res_user`, `res_group` and `res_user-res_group` tables. We ran it on PostgreSQL 16 (`postgres/run-partial.sh`, receipt `postgres/receipt-partial-restore.txt`, two identical runs): keep the live access tables with a data-only dump, restore the snapshot without those three tables' data, load the kept data before the post-data section. The revoked user stayed DENIED (step 4) and `pg_restore` printed no errors. Not tested: other tables that reference users or groups when new users or groups exist only in the snapshot, or a restore across versions.
