@@ -19,3 +19,14 @@ Tested on real Tryton 7.8 (trytond), fictional EUR data:
 Not covered: other OS, production WSGI/PostgreSQL, a real authority service. Scripts need path edits to rerun. Tell us what is wrong or what to test on your stack.
 
 Made by SLIME
+
+## What a Tryton maintainer-side user advised (14 Dec 2026)
+
+Thread: https://discuss.tryton.org/t/9530. The restore returning the old access is expected, not a bug: you asked for an earlier state, so you repeat the steps lost since that backup. Advice from yangoon for not losing them:
+
+- Take backups as early and as often as you need.
+- Document important changes (such as a revoked group).
+- Make important changes in code (XML) rather than by hand, so they are reapplied.
+- Look at the protocols of the model in question in the latest database (the live one, before replacing it) to see what changed since the backup.
+
+Our reproductions follow this: the step that re-applies a written list of revoked logins is what restores DENIED. Practical check after any restore: compare the live database's logs for `res.user` / `res.user-res.group` against the restored one before reopening access.
